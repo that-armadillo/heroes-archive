@@ -1,0 +1,38 @@
+# Heroes Archive
+
+A React + TypeScript Vite app for a personal archive of fictional heroes, virtues, strengths, flaws, and lessons.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Hero Data
+
+Hero entries live in `src/data/heroes.ts`.
+
+To use a real image for a hero:
+
+1. Add the image file to `public/heroes/`, for example `public/heroes/jon-snow.jpeg`.
+2. In `src/data/heroes.ts`, set that hero's image with:
+
+```ts
+image: heroImage('jon-snow.jpeg')
+```
+
+Generated placeholder portrait plates can still use:
+
+```ts
+image: portrait('hero-id', 'AB', '#d2b06f')
+```
+
+Files inside `public/` are served from the site root, so `public/heroes/jon-snow.jpeg` becomes `/heroes/jon-snow.jpeg` in the browser.
+
+## Checks
+
+```bash
+npm run lint
+npm run build
+```

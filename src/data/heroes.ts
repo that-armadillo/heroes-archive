@@ -1,0 +1,339 @@
+export type Category = 'Film' | 'TV' | 'Game' | 'Comics' | 'Literature'
+
+export type Hero = {
+  id: string
+  name: string
+  alias?: string
+  source: string
+  category: Category
+  image: string
+  virtues: string[]
+  primaryVirtue: string
+  shortDescription: string
+  lookToThemWhen: string
+  strengths: string[]
+  flaws: string[]
+  lesson: string
+}
+
+export const virtues = [
+  'Courage',
+  'Compassion',
+  'Duty',
+  'Responsibility',
+  'Leadership',
+  'Resilience',
+  'Integrity',
+  'Wisdom',
+  'Self-Control',
+  'Hope',
+  'Loyalty',
+  'Humility',
+  'Justice',
+  'Curiosity',
+  'Discipline',
+  'Mercy',
+  'Conviction',
+  'Adaptability',
+] as const
+
+export const categories: Category[] = ['Film', 'TV', 'Game', 'Comics', 'Literature']
+
+const portrait = (id: string, initials: string, accent: string) => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#17120d"/>
+          <stop offset=".55" stop-color="#2a241d"/>
+          <stop offset="1" stop-color="#0b1114"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".3" r=".72">
+          <stop offset="0" stop-color="${accent}" stop-opacity=".42"/>
+          <stop offset=".62" stop-color="${accent}" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+          <feBlend mode="soft-light" in2="SourceGraphic"/>
+        </filter>
+      </defs>
+      <rect width="640" height="820" fill="url(#bg)"/>
+      <rect width="640" height="820" fill="url(#glow)"/>
+      <path d="M92 98h456v624H92z" fill="none" stroke="${accent}" stroke-opacity=".38" stroke-width="3"/>
+      <path d="M124 132h392v556H124z" fill="none" stroke="#e6d2a6" stroke-opacity=".12" stroke-width="1"/>
+      <circle cx="320" cy="314" r="112" fill="${accent}" fill-opacity=".24" stroke="#f2ddad" stroke-opacity=".28" stroke-width="2"/>
+      <path d="M170 612c21-93 80-148 150-148s129 55 150 148" fill="${accent}" fill-opacity=".18" stroke="#f2ddad" stroke-opacity=".22" stroke-width="2"/>
+      <text x="320" y="346" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#f4ead8" fill-opacity=".88">${initials}</text>
+      <text x="320" y="735" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#d2b06f" fill-opacity=".72">${id.toUpperCase()}</text>
+      <rect width="640" height="820" filter="url(#grain)" opacity=".42"/>
+    </svg>`
+
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
+const heroImage = (fileName: string) => `/heroes/${fileName}`
+
+export const heroes: Hero[] = [
+  {
+    id: 'ted-lasso',
+    name: 'Ted Lasso',
+    source: 'Ted Lasso',
+    category: 'TV',
+    image: portrait('ted-lasso', 'TL', '#d8a34d'),
+    virtues: ['Compassion', 'Hope', 'Humility', 'Leadership'],
+    primaryVirtue: 'Hope',
+    shortDescription: 'A gentle leader who treats belief as a daily practice, especially when life is unkind.',
+    lookToThemWhen: 'You need to lead with warmth without pretending everything is easy.',
+    strengths: ['Creates safety for others', 'Finds dignity in ordinary kindness', 'Builds teams through trust'],
+    flaws: ['Can hide pain behind optimism', 'May avoid conflict until it demands attention'],
+    lesson: 'Kindness is not softness. It can be the discipline that keeps people whole.',
+  },
+  {
+    id: 'bruce-wayne',
+    name: 'Bruce Wayne',
+    alias: 'Batman',
+    source: 'The Dark Knight Trilogy',
+    category: 'Film',
+    image: portrait('bruce-wayne', 'BW', '#8f9aa5'),
+    virtues: ['Discipline', 'Justice', 'Resilience', 'Self-Control'],
+    primaryVirtue: 'Discipline',
+    shortDescription: 'A wounded guardian who turns fear and grief into a demanding code of protection.',
+    lookToThemWhen: 'You need discipline, restraint, or the will to keep standing after loss.',
+    strengths: ['Trains with relentless focus', 'Acts when institutions fail', 'Refuses to be ruled by fear'],
+    flaws: ['Can isolate himself', 'May confuse sacrifice with self-erasure'],
+    lesson: 'Pain can become purpose, but purpose must not cost you your humanity.',
+  },
+  {
+    id: 'peter-parker',
+    name: 'Peter Parker',
+    alias: 'Spider-Man',
+    source: 'Spider-Man',
+    category: 'Comics',
+    image: portrait('peter-parker', 'PP', '#b44f4f'),
+    virtues: ['Responsibility', 'Compassion', 'Courage', 'Humility'],
+    primaryVirtue: 'Responsibility',
+    shortDescription: 'A young hero who keeps choosing responsibility even when life gives him every reason to quit.',
+    lookToThemWhen: 'You feel overwhelmed but still know the right thing is yours to do.',
+    strengths: ['Protects people at personal cost', 'Keeps humor alive under pressure', 'Learns through failure'],
+    flaws: ['Carries guilt too heavily', 'Often tries to handle everything alone'],
+    lesson: 'Responsibility is not about being flawless. It is about returning to what matters.',
+  },
+  {
+    id: 'mark-grayson',
+    name: 'Mark Grayson',
+    alias: 'Invincible',
+    source: 'Invincible',
+    category: 'Comics',
+    image: portrait('mark-grayson', 'MG', '#6f8ed8'),
+    virtues: ['Resilience', 'Hope', 'Courage', 'Compassion'],
+    primaryVirtue: 'Resilience',
+    shortDescription: 'An earnest hero learning that real strength includes tenderness, doubt, and recovery.',
+    lookToThemWhen: 'You have been knocked down and need permission to rise imperfectly.',
+    strengths: ['Keeps his heart open', 'Endures brutal setbacks', 'Chooses mercy when anger would be easier'],
+    flaws: ['Can be reckless', 'Struggles under inherited expectations'],
+    lesson: 'Being invincible is less important than staying humane after you have been hurt.',
+  },
+  {
+    id: 'commander-shepard',
+    name: 'Commander Shepard',
+    source: 'Mass Effect',
+    category: 'Game',
+    image: portrait('commander-shepard', 'CS', '#b98345'),
+    virtues: ['Leadership', 'Courage', 'Duty', 'Conviction'],
+    primaryVirtue: 'Leadership',
+    shortDescription: 'A decisive commander who carries impossible responsibility without abandoning their people.',
+    lookToThemWhen: 'You need to take command, make a hard choice, or act despite uncertainty.',
+    strengths: ['Leads under extreme pressure', 'Inspires loyalty in others', 'Acts decisively when stakes are high'],
+    flaws: ['Can carry too much alone', 'May become consumed by duty'],
+    lesson: 'You do not need perfect certainty to lead. You need courage, commitment, and responsibility.',
+  },
+  {
+    id: 'thane-krios',
+    name: 'Thane Krios',
+    source: 'Mass Effect',
+    category: 'Game',
+    image: portrait('thane-krios', 'TK', '#6ca284'),
+    virtues: ['Mercy', 'Discipline', 'Wisdom', 'Conviction'],
+    primaryVirtue: 'Mercy',
+    shortDescription: 'A penitent assassin seeking grace through clarity, service, and honest remembrance.',
+    lookToThemWhen: 'You need to face regret without surrendering to it.',
+    strengths: ['Lives with spiritual focus', 'Accepts consequence without theatrics', 'Protects others with precision'],
+    flaws: ['Can detach from ordinary life', 'May mistake penance for peace'],
+    lesson: 'Redemption begins when you stop hiding from the truth and still choose good.',
+  },
+  {
+    id: 'kaidan-alenko',
+    name: 'Kaidan Alenko',
+    source: 'Mass Effect',
+    category: 'Game',
+    image: portrait('kaidan-alenko', 'KA', '#7b88a8'),
+    virtues: ['Integrity', 'Self-Control', 'Loyalty', 'Responsibility'],
+    primaryVirtue: 'Integrity',
+    shortDescription: 'A steady officer whose strength is measured by restraint, discernment, and trust earned slowly.',
+    lookToThemWhen: 'You need calm judgment instead of intensity for its own sake.',
+    strengths: ['Questions authority thoughtfully', 'Maintains emotional steadiness', 'Balances loyalty with conscience'],
+    flaws: ['Can become guarded', 'May hesitate when trust has been shaken'],
+    lesson: 'Integrity is often quiet. It shows up as consistency when pressure rises.',
+  },
+  {
+    id: 'matt-murdock',
+    name: 'Matt Murdock',
+    alias: 'Daredevil',
+    source: 'Daredevil',
+    category: 'Comics',
+    image: portrait('matt-murdock', 'MM', '#8f2f2d'),
+    virtues: ['Justice', 'Conviction', 'Resilience', 'Mercy'],
+    primaryVirtue: 'Conviction',
+    shortDescription: 'A conflicted protector wrestling with anger, faith, justice, and the cost of violence.',
+    lookToThemWhen: 'You need conviction without letting rage become your compass.',
+    strengths: ['Defends the vulnerable', 'Endures pain with fierce will', 'Keeps searching for mercy'],
+    flaws: ['Can be self-destructive', 'May blur justice with punishment'],
+    lesson: 'Conviction needs mercy beside it, or it becomes another kind of darkness.',
+  },
+  {
+    id: 'cullen-rutherford',
+    name: 'Cullen Rutherford',
+    source: 'Dragon Age',
+    category: 'Game',
+    image: portrait('cullen-rutherford', 'CR', '#b9905f'),
+    virtues: ['Responsibility', 'Discipline', 'Humility', 'Resilience'],
+    primaryVirtue: 'Responsibility',
+    shortDescription: 'A soldier rebuilding himself through accountability, sobriety, and imperfect service.',
+    lookToThemWhen: 'You need to change without denying who you have been.',
+    strengths: ['Owns past mistakes', 'Creates structure in crisis', 'Chooses recovery day by day'],
+    flaws: ['Can be rigid', 'Carries shame longer than needed'],
+    lesson: 'Growth is not a grand speech. It is repeated accountability in ordinary moments.',
+  },
+  {
+    id: 'jon-snow',
+    name: 'Jon Snow',
+    source: 'A Song of Ice and Fire / Game of Thrones',
+    category: 'Literature',
+    image: heroImage('jon-snow.jpeg'),
+    virtues: ['Duty', 'Leadership', 'Loyalty', 'Courage'],
+    primaryVirtue: 'Duty',
+    shortDescription: 'A reluctant leader shaped by exile, loyalty, and the burden of doing what others avoid.',
+    lookToThemWhen: 'You need to do your duty even when it makes you lonely.',
+    strengths: ['Protects people beyond his tribe', 'Leads from the front', 'Chooses principle over comfort'],
+    flaws: ['Can be politically naive', 'Tends to absorb burdens silently'],
+    lesson: 'Honor matters most when it costs you something and still protects the living.',
+  },
+  {
+    id: 'steve-rogers',
+    name: 'Steve Rogers',
+    alias: 'Captain America',
+    source: 'Marvel',
+    category: 'Film',
+    image: portrait('steve-rogers', 'SR', '#4e6d9c'),
+    virtues: ['Integrity', 'Courage', 'Leadership', 'Loyalty'],
+    primaryVirtue: 'Integrity',
+    shortDescription: 'A principled soldier whose power comes from moral clarity more than physical strength.',
+    lookToThemWhen: 'You need to stand your ground without becoming cruel.',
+    strengths: ['Acts from conscience', 'Protects the vulnerable', 'Inspires others through example'],
+    flaws: ['Can be stubborn', 'May struggle to adapt when ideals meet ambiguity'],
+    lesson: 'Your values are real only when they guide you under pressure.',
+  },
+  {
+    id: 'garrus-vakarian',
+    name: 'Garrus Vakarian',
+    source: 'Mass Effect',
+    category: 'Game',
+    image: portrait('garrus-vakarian', 'GV', '#5f89a0'),
+    virtues: ['Loyalty', 'Justice', 'Adaptability', 'Courage'],
+    primaryVirtue: 'Loyalty',
+    shortDescription: 'A loyal marksman learning to temper righteous anger with trust and perspective.',
+    lookToThemWhen: 'You need a loyal friend beside you, or need to refine your sense of justice.',
+    strengths: ['Reliable under fire', 'Learns from mentors and mistakes', 'Acts with protective loyalty'],
+    flaws: ['Can become vigilante-minded', 'May chase clean answers in messy systems'],
+    lesson: 'Loyalty is strongest when it helps you become wiser, not merely angrier.',
+  },
+  {
+    id: 'clark-kent',
+    name: 'Clark Kent',
+    alias: 'Superman',
+    source: 'Superman',
+    category: 'Film',
+    image: portrait('clark-kent', 'CK', '#6c8ed7'),
+    virtues: ['Hope', 'Compassion', 'Humility', 'Responsibility'],
+    primaryVirtue: 'Hope',
+    shortDescription: 'A powerful idealist whose gentleness is the point, not a weakness to overcome.',
+    lookToThemWhen: 'You need hope that is active, decent, and grounded in care.',
+    strengths: ['Uses power protectively', 'Believes people can be better', 'Chooses restraint and kindness'],
+    flaws: ['Can feel isolated by expectation', 'May over-identify with being a symbol'],
+    lesson: 'The highest form of strength is making people feel safe around it.',
+  },
+  {
+    id: 'aragorn',
+    name: 'Aragorn',
+    source: 'The Lord of the Rings',
+    category: 'Literature',
+    image: portrait('aragorn', 'AR', '#7f8f6c'),
+    virtues: ['Leadership', 'Humility', 'Courage', 'Wisdom'],
+    primaryVirtue: 'Leadership',
+    shortDescription: 'A hidden king who earns authority through service, patience, and reverence for others.',
+    lookToThemWhen: 'You need to accept responsibility without craving status.',
+    strengths: ['Leads through service', 'Waits until the moment is right', 'Unites people across fear'],
+    flaws: ['Can delay claiming his role', 'Carries inherited doubt'],
+    lesson: 'True authority is prepared in humility long before it is recognized.',
+  },
+  {
+    id: 'luke-skywalker',
+    name: 'Luke Skywalker',
+    source: 'Star Wars',
+    category: 'Film',
+    image: portrait('luke-skywalker', 'LS', '#d6b65c'),
+    virtues: ['Hope', 'Mercy', 'Courage', 'Conviction'],
+    primaryVirtue: 'Mercy',
+    shortDescription: 'A hopeful apprentice whose greatest victory is refusing to give up on the good in another.',
+    lookToThemWhen: 'You need faith without naivety, or mercy when anger feels justified.',
+    strengths: ['Chooses compassion over revenge', 'Grows through failure', 'Trusts the possibility of redemption'],
+    flaws: ['Can rush ahead unprepared', 'May fear repeating old failures'],
+    lesson: 'Hope is a choice you may have to make while your hands are shaking.',
+  },
+  {
+    id: 'sam-winchester',
+    name: 'Sam Winchester',
+    source: 'Supernatural',
+    category: 'TV',
+    image: portrait('sam-winchester', 'SW', '#8b7769'),
+    virtues: ['Compassion', 'Resilience', 'Curiosity', 'Loyalty'],
+    primaryVirtue: 'Compassion',
+    shortDescription: 'A burdened seeker who keeps looking for answers, healing, and the human being behind the monster.',
+    lookToThemWhen: 'You need empathy and research in equal measure.',
+    strengths: ['Seeks understanding before judgment', 'Endures long emotional trials', 'Stays loyal through darkness'],
+    flaws: ['Can be consumed by guilt', 'May trust dangerous possibilities too long'],
+    lesson: 'Compassion can be brave when it looks directly at what others fear.',
+  },
+  {
+    id: 'chidi-anagonye',
+    name: 'Chidi Anagonye',
+    source: 'The Good Place',
+    category: 'TV',
+    image: portrait('chidi-anagonye', 'CA', '#8aa77d'),
+    virtues: ['Wisdom', 'Integrity', 'Compassion', 'Curiosity'],
+    primaryVirtue: 'Wisdom',
+    shortDescription: 'A moral philosopher learning that ethics must eventually become lived courage.',
+    lookToThemWhen: 'You need to think clearly, but also need to stop hiding inside thought.',
+    strengths: ['Cares deeply about doing right', 'Studies questions with sincerity', 'Teaches with patience'],
+    flaws: ['Can become paralyzed by choice', 'May mistake anxiety for rigor'],
+    lesson: 'Reflection matters, but goodness also needs action, repair, and practice.',
+  },
+  {
+    id: 'reed-richards',
+    name: 'Reed Richards',
+    alias: 'Mr. Fantastic',
+    source: 'Fantastic Four',
+    category: 'Film',
+    image: portrait('reed-richards', 'RR', '#6da0a9'),
+    virtues: ['Curiosity', 'Responsibility', 'Adaptability', 'Wisdom'],
+    primaryVirtue: 'Curiosity',
+    shortDescription: 'A brilliant explorer learning that intellect is most noble when tethered to family and care.',
+    lookToThemWhen: 'You need curiosity, invention, or the humility to let love correct your logic.',
+    strengths: ['Solves problems creatively', 'Keeps reaching beyond known limits', 'Uses knowledge to protect others'],
+    flaws: ['Can become emotionally distant', 'May over-trust intellect alone'],
+    lesson: 'Genius becomes wisdom when it remembers who it is responsible to.',
+  },
+]
