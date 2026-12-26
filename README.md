@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+The dev server runs on http://localhost:5181.
+
 ## Hero Data
 
 Hero entries live in `src/data/heroes.ts`.
@@ -33,6 +35,7 @@ Files inside `public/` are served from the site root, so `public/heroes/jon-snow
 ## Checks
 
 ```bash
+npm run typecheck
 npm run lint
 npm run build
 ```
