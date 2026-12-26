@@ -1,5 +1,7 @@
+import type { Theme } from '../useTheme'
+
 type HeaderProps = {
-  theme: 'dark' | 'light'
+  theme: Theme
   onToggleTheme: () => void
 }
 

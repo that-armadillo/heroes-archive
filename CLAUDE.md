@@ -10,7 +10,7 @@ Personal archive of fictional heroes (film, TV, games, comics, literature): what
 ## Where things live
 - `src/data/heroes.ts`: the `Hero` type, the `Category` union, the `virtues` list (the `Virtue` type comes from it) and every hero entry. Adding a hero means one entry here with a unique `id`, a `primaryVirtue` that is also in its `virtues`, and `image: portrait(id, initials, colour)`, a generated SVG placeholder.
 - `src/components/`: `HeroGrid`, `HeroCard`, `HeroDialog` (native `<dialog>`), `HeroDetail`, `SearchBar`, `CategoryFilter`, `VirtueFilter`, `Tag`, `Header`.
-- Styles: `src/styles/global.css`. Theme colours are variables on `:root`, light theme on `:root[data-theme='light']`. `src/App.css` is unused Vite starter code.
+- Styles: `src/styles/global.css`. Theme colours are variables on `:root`, light theme on `:root[data-theme='light']`. `src/useTheme.ts` picks the theme: it follows the device unless the toggle overrides it.
 
 ## Rules
 - Hero picks and the wording of lessons are the user's: suggest, don't rewrite existing entries unasked.

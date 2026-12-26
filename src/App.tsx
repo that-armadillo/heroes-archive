@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { CategoryFilter } from './components/CategoryFilter'
 import { Header } from './components/Header'
 import { HeroDialog } from './components/HeroDialog'
@@ -6,6 +6,7 @@ import { HeroGrid } from './components/HeroGrid'
 import { SearchBar } from './components/SearchBar'
 import { VirtueFilter } from './components/VirtueFilter'
 import { categories, heroes, virtues, type Category, type Hero, type Virtue } from './data/heroes'
+import { useTheme } from './useTheme'
 
 // Drops case, accents and punctuation, so "spiderman" finds "Spider-Man".
 const normalize = (text: string) =>
@@ -15,31 +16,11 @@ const normalize = (text: string) =>
     .replace(/[^\p{L}\p{N}\s]/gu, '')
 
 function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
-    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
-  )
+  const { theme, toggleTheme } = useTheme()
   const [search, setSearch] = useState('')
   const [selectedVirtue, setSelectedVirtue] = useState<Virtue | ''>('')
   const [selectedCategory, setSelectedCategory] = useState<Category | 'All'>('All')
   const [selectedHero, setSelectedHero] = useState<Hero | null>(null)
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.dataset.theme = theme
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', getComputedStyle(root).backgroundColor)
-  }, [theme])
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(nextTheme)
-    try {
-      localStorage.setItem('theme', nextTheme)
-    } catch {
-      // Storage can be blocked. The theme still applies for this visit.
-    }
-  }
 
   const filteredHeroes = useMemo(() => {
     const terms = normalize(search).split(/\s+/).filter(Boolean)
