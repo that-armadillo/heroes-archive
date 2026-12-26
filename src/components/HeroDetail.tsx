@@ -1,11 +1,11 @@
-import type { Hero } from '../data/heroes'
-import { Tag } from './Tag'
+import type { Hero, Virtue } from '../data/heroes'
 
 type HeroDetailProps = {
   hero: Hero
+  onSelectVirtue: (virtue: Virtue) => void
 }
 
-export function HeroDetail({ hero }: HeroDetailProps) {
+export function HeroDetail({ hero, onSelectVirtue }: HeroDetailProps) {
   const title = hero.alias ? `${hero.name} / ${hero.alias}` : hero.name
 
   return (
@@ -18,13 +18,23 @@ export function HeroDetail({ hero }: HeroDetailProps) {
         <h2 id="hero-detail-title">{title}</h2>
         <div className="primary-virtue primary-virtue--detail">
           <span>Primary Virtue</span>
-          <strong>{hero.primaryVirtue}</strong>
+          <button type="button" aria-label={`${hero.primaryVirtue}: show all heroes`} onClick={() => onSelectVirtue(hero.primaryVirtue)}>
+            {hero.primaryVirtue}
+          </button>
         </div>
         <div className="tag-row">
           {hero.virtues
             .filter((virtue) => virtue !== hero.primaryVirtue)
             .map((virtue) => (
-              <Tag key={virtue} label={virtue} />
+              <button
+                className="chip"
+                key={virtue}
+                type="button"
+                aria-label={`${virtue}: show all heroes`}
+                onClick={() => onSelectVirtue(virtue)}
+              >
+                {virtue}
+              </button>
             ))}
         </div>
         <p className="detail-panel__description">{hero.shortDescription}</p>

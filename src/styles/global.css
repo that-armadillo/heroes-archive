@@ -124,6 +124,7 @@ img {
 }
 
 .theme-toggle,
+.modal-nav button,
 .filter-footer button {
   border: 1px solid var(--border-strong);
   border-radius: 999px;
@@ -282,6 +283,18 @@ h1 {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
+.chip:disabled,
+.segment:disabled {
+  opacity: 0.4;
+}
+
+.filter-count {
+  margin-left: 0.15rem;
+  color: var(--faint);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
 .filter-footer {
   grid-column: 1 / -1;
   display: flex;
@@ -378,7 +391,8 @@ h1 {
   text-transform: uppercase;
 }
 
-.primary-virtue strong {
+.primary-virtue strong,
+.primary-virtue button {
   width: fit-content;
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -393,8 +407,9 @@ h1 {
   gap: 0.5rem;
 }
 
-.primary-virtue--detail strong {
+.primary-virtue--detail button {
   font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .hero-card h3 {
@@ -443,6 +458,7 @@ h1 {
   top: 0.75rem;
   z-index: 2;
   display: grid;
+  flex: none;
   width: 2.75rem;
   height: 2.75rem;
   margin: 0.75rem 0.75rem -3.5rem auto;
@@ -465,8 +481,39 @@ h1 {
   stroke-width: 1.75;
 }
 
+.modal-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--faint);
+  background: var(--bg);
+  font-size: 0.85rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .detail-panel {
   display: grid;
+  flex: 1 0 auto;
   grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
 }
 
@@ -555,14 +602,15 @@ h1 {
 /* Touch screens keep :hover after a tap, so hover styles need a pointer that can hover. */
 @media (hover: hover) {
   .theme-toggle:hover,
+  .modal-nav button:hover,
   .filter-footer button:not(:disabled):hover {
     border-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     transform: translateY(-1px);
   }
 
-  .chip:hover,
-  .segment:hover {
+  .chip:not(:disabled):hover,
+  .segment:not(:disabled):hover {
     border-color: var(--accent);
     color: var(--accent-strong);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -584,6 +632,8 @@ h1 {
   .chip,
   .segment,
   .theme-toggle,
+  .modal-nav button,
+  .primary-virtue button,
   .filter-footer button {
     min-height: 2.75rem;
   }
@@ -607,6 +657,7 @@ h1 {
 
 @media (max-width: 700px) {
   .detail-panel {
+    align-content: start;
     grid-template-columns: minmax(0, 1fr);
   }
 

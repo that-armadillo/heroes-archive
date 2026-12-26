@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { CategoryFilter } from './components/CategoryFilter'
 import { Header } from './components/Header'
 import { HeroDialog } from './components/HeroDialog'
@@ -6,6 +6,7 @@ import { HeroGrid } from './components/HeroGrid'
 import { SearchBar } from './components/SearchBar'
 import { VirtueFilter } from './components/VirtueFilter'
 import { categories, heroes, virtues, type Category, type Hero, type Virtue } from './data/heroes'
+import { useSelectedHero } from './useSelectedHero'
 import { useTheme } from './useTheme'
 
 // Drops case, accents and punctuation, so "spiderman" finds "Spider-Man".
@@ -20,12 +21,13 @@ function App() {
   const [search, setSearch] = useState('')
   const [selectedVirtue, setSelectedVirtue] = useState<Virtue | ''>('')
   const [selectedCategory, setSelectedCategory] = useState<Category | 'All'>('All')
-  const [selectedHero, setSelectedHero] = useState<Hero | null>(null)
+  const { selectedHero, openHero, switchHero, closeHero, leaveHero } = useSelectedHero()
+  const controlsRef = useRef<HTMLElement>(null)
 
-  const filteredHeroes = useMemo(() => {
+  const { filteredHeroes, categoryCounts, virtueCounts } = useMemo(() => {
     const terms = normalize(search).split(/\s+/).filter(Boolean)
 
-    return heroes.filter((hero) => {
+    const matchingHeroes = heroes.filter((hero) => {
       const fields = [
         hero.name,
         hero.alias,
@@ -41,18 +43,41 @@ function App() {
       ]
       const searchableText = normalize(fields.filter(Boolean).join(' '))
 
-      const matchesSearch = terms.every((term) => searchableText.includes(term))
-      const matchesVirtue = selectedVirtue === '' || hero.virtues.includes(selectedVirtue)
-      const matchesCategory = selectedCategory === 'All' || hero.category === selectedCategory
-
-      return matchesSearch && matchesVirtue && matchesCategory
+      return terms.every((term) => searchableText.includes(term))
     })
+    const inCategory = (category: Category | 'All') =>
+      matchingHeroes.filter((hero) => category === 'All' || hero.category === category)
+    const withVirtue = (list: Hero[], virtue: Virtue | '') =>
+      list.filter((hero) => virtue === '' || hero.virtues.includes(virtue))
+
+    // Each count is the number of entries that selecting the option would show.
+    const heroesInCategory = inCategory(selectedCategory)
+    return {
+      filteredHeroes: withVirtue(heroesInCategory, selectedVirtue),
+      categoryCounts: Object.fromEntries(
+        (['All', ...categories] as const).map((category) => [
+          category,
+          withVirtue(inCategory(category), selectedVirtue).length,
+        ]),
+      ) as Record<Category | 'All', number>,
+      virtueCounts: Object.fromEntries(
+        virtues.map((virtue) => [virtue, withVirtue(heroesInCategory, virtue).length]),
+      ) as Record<Virtue, number>,
+    }
   }, [search, selectedCategory, selectedVirtue])
 
   const clearFilters = () => {
     setSearch('')
     setSelectedVirtue('')
     setSelectedCategory('All')
+  }
+
+  const showHeroesWithVirtue = (virtue: Virtue) => {
+    setSearch('')
+    setSelectedCategory('All')
+    setSelectedVirtue(virtue)
+    leaveHero()
+    controlsRef.current?.scrollIntoView({ behavior: 'instant' })
   }
 
   const hasActiveFilters = search !== '' || selectedVirtue !== '' || selectedCategory !== 'All'
@@ -67,10 +92,20 @@ function App() {
           <p>A personal codex of virtues, role models, and hard-won lessons.</p>
         </section>
 
-        <section className="control-panel" aria-label="Archive controls">
+        <section className="control-panel" aria-label="Archive controls" ref={controlsRef}>
           <SearchBar value={search} onChange={setSearch} />
-          <CategoryFilter categories={categories} selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
-          <VirtueFilter virtues={virtues} selectedVirtue={selectedVirtue} onSelect={setSelectedVirtue} />
+          <CategoryFilter
+            categories={categories}
+            counts={categoryCounts}
+            selectedCategory={selectedCategory}
+            onSelect={setSelectedCategory}
+          />
+          <VirtueFilter
+            virtues={virtues}
+            counts={virtueCounts}
+            selectedVirtue={selectedVirtue}
+            onSelect={setSelectedVirtue}
+          />
           <div className="filter-footer">
             <span role="status">
               {filteredHeroes.length} {filteredHeroes.length === 1 ? 'entry' : 'entries'}
@@ -82,11 +117,20 @@ function App() {
         </section>
 
         <section className="archive-layout">
-          <HeroGrid heroes={filteredHeroes} onSelectHero={setSelectedHero} />
+          <HeroGrid heroes={filteredHeroes} onSelectHero={openHero} />
         </section>
       </main>
 
-      {selectedHero && <HeroDialog hero={selectedHero} onClose={() => setSelectedHero(null)} />}
+      {selectedHero && (
+        <HeroDialog
+          hero={selectedHero}
+          // The forward button can reopen a hero that the current filters hide.
+          heroes={filteredHeroes.includes(selectedHero) ? filteredHeroes : heroes}
+          onClose={closeHero}
+          onSwitchHero={switchHero}
+          onSelectVirtue={showHeroesWithVirtue}
+        />
+      )}
     </div>
   )
 }

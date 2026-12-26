@@ -1,20 +1,33 @@
-import { useEffect, useRef } from 'react'
-import type { Hero } from '../data/heroes'
+import { useLayoutEffect, useRef } from 'react'
+import type { Hero, Virtue } from '../data/heroes'
 import { HeroDetail } from './HeroDetail'
 
 type HeroDialogProps = {
   hero: Hero
+  heroes: Hero[]
   onClose: () => void
+  onSwitchHero: (hero: Hero) => void
+  onSelectVirtue: (virtue: Virtue) => void
 }
 
-export function HeroDialog({ hero, onClose }: HeroDialogProps) {
+export function HeroDialog({ hero, heroes, onClose, onSwitchHero, onSelectVirtue }: HeroDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedBackdrop = useRef(false)
+  const index = heroes.indexOf(hero)
 
-  useEffect(() => {
+  // A layout effect, because its cleanup runs while the dialog is still in the page.
+  // Closing it there returns focus to the card when the back button removes the dialog.
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
-    if (dialog && !dialog.open) dialog.showModal()
+    dialog?.showModal()
+    return () => dialog?.close()
   }, [])
+
+  useLayoutEffect(() => {
+    dialogRef.current?.scrollTo(0, 0)
+  }, [hero])
+
+  const step = (offset: number) => onSwitchHero(heroes[(index + offset + heroes.length) % heroes.length])
 
   // The content fills the dialog, so an event on the dialog itself is on the backdrop.
   // `closedby="any"` would do this, but Safari does not support it. The press must also
@@ -24,7 +37,15 @@ export function HeroDialog({ hero, onClose }: HeroDialogProps) {
       ref={dialogRef}
       className="modal-dialog"
       aria-labelledby="hero-detail-title"
-      onClose={onClose}
+      onClose={(event) => {
+        // StrictMode closes and reopens the dialog in development. That is not a dismissal.
+        if (!event.currentTarget.open) onClose()
+      }}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || heroes.length < 2) return
+        if (event.key === 'ArrowLeft') step(-1)
+        if (event.key === 'ArrowRight') step(1)
+      }}
       onPointerDown={(event) => {
         pressedBackdrop.current = event.target === event.currentTarget
       }}
@@ -37,7 +58,21 @@ export function HeroDialog({ hero, onClose }: HeroDialogProps) {
           <path d="M3 3l10 10M13 3L3 13" />
         </svg>
       </button>
-      <HeroDetail hero={hero} />
+      <HeroDetail hero={hero} onSelectVirtue={onSelectVirtue} />
+      {heroes.length > 1 && (
+        <nav className="modal-nav" aria-label="Browse heroes">
+          <button type="button" onClick={() => step(-1)}>
+            <span aria-hidden="true">←</span> Previous
+          </button>
+          <span role="status">
+            <span className="visually-hidden">{hero.name}, </span>
+            {index + 1} of {heroes.length}
+          </span>
+          <button type="button" onClick={() => step(1)}>
+            Next <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      )}
     </dialog>
   )
 }
