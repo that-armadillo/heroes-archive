@@ -15,15 +15,17 @@ export function HeroDetail({ hero }: HeroDetailProps) {
       </div>
       <div className="detail-panel__body">
         <p className="detail-panel__source">{hero.source}</p>
-        <h2>{title}</h2>
+        <h2 id="hero-detail-title">{title}</h2>
         <div className="primary-virtue primary-virtue--detail">
           <span>Primary Virtue</span>
           <strong>{hero.primaryVirtue}</strong>
         </div>
         <div className="tag-row">
-          {hero.virtues.map((virtue) => (
-            <Tag key={virtue} label={virtue} />
-          ))}
+          {hero.virtues
+            .filter((virtue) => virtue !== hero.primaryVirtue)
+            .map((virtue) => (
+              <Tag key={virtue} label={virtue} />
+            ))}
         </div>
         <p className="detail-panel__description">{hero.shortDescription}</p>
 

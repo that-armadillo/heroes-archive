@@ -11,6 +11,9 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        autoCapitalize="none"
+        autoComplete="off"
+        spellCheck={false}
         placeholder="Name, source, virtue, lesson..."
       />
     </label>

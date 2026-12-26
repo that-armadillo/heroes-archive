@@ -16,6 +16,7 @@ export function CategoryFilter({ categories, selectedCategory, onSelect }: Categ
             className={selectedCategory === category ? 'segment segment--active' : 'segment'}
             key={category}
             type="button"
+            aria-pressed={selectedCategory === category}
             onClick={() => onSelect(category)}
           >
             {category}

@@ -7,8 +7,8 @@ export type Hero = {
   source: string
   category: Category
   image: string
-  virtues: string[]
-  primaryVirtue: string
+  virtues: Virtue[]
+  primaryVirtue: Virtue
   shortDescription: string
   lookToThemWhen: string
   strengths: string[]
@@ -37,6 +37,8 @@ export const virtues = [
   'Adaptability',
 ] as const
 
+export type Virtue = (typeof virtues)[number]
+
 export const categories: Category[] = ['Film', 'TV', 'Game', 'Comics', 'Literature']
 
 const portrait = (id: string, initials: string, accent: string) => {
@@ -57,7 +59,6 @@ const portrait = (id: string, initials: string, accent: string) => {
           <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
           <feColorMatrix type="saturate" values="0"/>
           <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
-          <feBlend mode="soft-light" in2="SourceGraphic"/>
         </filter>
       </defs>
       <rect width="640" height="820" fill="url(#bg)"/>
@@ -67,7 +68,7 @@ const portrait = (id: string, initials: string, accent: string) => {
       <circle cx="320" cy="314" r="112" fill="${accent}" fill-opacity=".24" stroke="#f2ddad" stroke-opacity=".28" stroke-width="2"/>
       <path d="M170 612c21-93 80-148 150-148s129 55 150 148" fill="${accent}" fill-opacity=".18" stroke="#f2ddad" stroke-opacity=".22" stroke-width="2"/>
       <text x="320" y="346" text-anchor="middle" font-family="Georgia, serif" font-size="112" fill="#f4ead8" fill-opacity=".88">${initials}</text>
-      <text x="320" y="735" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#d2b06f" fill-opacity=".72">${id.toUpperCase()}</text>
+      <text x="320" y="758" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#d2b06f" fill-opacity=".72">${id.replaceAll('-', ' ').toUpperCase()}</text>
       <rect width="640" height="820" filter="url(#grain)" opacity=".42"/>
     </svg>`
 
