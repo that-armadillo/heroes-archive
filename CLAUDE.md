@@ -8,9 +8,10 @@ Personal archive of fictional heroes (film, TV, games, comics, literature): what
 - Typecheck is `tsc -b --noEmit`: the root `tsconfig.json` only has references, so a plain `tsc --noEmit` checks nothing.
 
 ## Where things live
-- `src/data/heroes.ts`: the `Hero` type, the `Category` union, the `virtues` list and every hero entry. Adding a hero means one entry here with a unique `id`, a `primaryVirtue` that is also in its `virtues`, and `image: portrait(id, initials, colour)`, a generated SVG placeholder.
-- `src/components/`: `HeroGrid`, `HeroCard`, `HeroDetail`, `SearchBar`, `CategoryFilter`, `VirtueFilter`, `Tag`, `Header`.
-- Styles: `src/styles/global.css` and `src/App.css`.
+- `src/data/heroes.ts`: the `Hero` type, the `Category` union, the `virtues` list (the `Virtue` type comes from it) and every hero entry. Adding a hero means one entry here with a unique `id`, a `primaryVirtue` that is also in its `virtues`, and `image: portrait(id, initials, colour)`, a generated SVG placeholder.
+- `src/components/`: `HeroGrid`, `HeroCard`, `HeroDialog` (native `<dialog>`), `HeroDetail`, `SearchBar`, `CategoryFilter`, `VirtueFilter`, `Tag`, `Header`.
+- Styles: `src/styles/global.css`. Theme colours are variables on `:root`, light theme on `:root[data-theme='light']`. `src/useTheme.ts` picks the theme: it follows the device unless the toggle overrides it.
+- `src/useSelectedHero.ts`: the open hero, kept in the browser history so back closes the detail view.
 
 ## Rules
 - Hero picks and the wording of lessons are the user's: suggest, don't rewrite existing entries unasked.

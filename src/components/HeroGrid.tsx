@@ -3,11 +3,10 @@ import { HeroCard } from './HeroCard'
 
 type HeroGridProps = {
   heroes: Hero[]
-  selectedHero: Hero | null
   onSelectHero: (hero: Hero) => void
 }
 
-export function HeroGrid({ heroes, selectedHero, onSelectHero }: HeroGridProps) {
+export function HeroGrid({ heroes, onSelectHero }: HeroGridProps) {
   if (heroes.length === 0) {
     return (
       <div className="empty-state">
@@ -18,14 +17,9 @@ export function HeroGrid({ heroes, selectedHero, onSelectHero }: HeroGridProps) 
   }
 
   return (
-    <div className="hero-grid" aria-live="polite">
+    <div className="hero-grid">
       {heroes.map((hero) => (
-        <HeroCard
-          hero={hero}
-          isSelected={selectedHero?.id === hero.id}
-          key={hero.id}
-          onSelect={onSelectHero}
-        />
+        <HeroCard hero={hero} key={hero.id} onSelect={onSelectHero} />
       ))}
     </div>
   )

@@ -3,24 +3,23 @@ import { Tag } from './Tag'
 
 type HeroCardProps = {
   hero: Hero
-  isSelected: boolean
   onSelect: (hero: Hero) => void
 }
 
-export function HeroCard({ hero, isSelected, onSelect }: HeroCardProps) {
+export function HeroCard({ hero, onSelect }: HeroCardProps) {
   const title = hero.alias ? `${hero.name} / ${hero.alias}` : hero.name
+  const prompt = hero.lookToThemWhen.charAt(0).toLowerCase() + hero.lookToThemWhen.slice(1)
 
   return (
-    <button
-      className={`hero-card ${isSelected ? 'hero-card--selected' : ''}`}
-      type="button"
-      onClick={() => onSelect(hero)}
-      aria-pressed={isSelected}
-    >
-      <img className="hero-card__image" src={hero.image} alt="" />
+    <article className="hero-card">
+      <img className="hero-card__image" src={hero.image} alt="" loading="lazy" decoding="async" />
       <div className="hero-card__body">
-        <div>
-          <h3>{title}</h3>
+        <div className="hero-card__heading">
+          <h3>
+            <button className="hero-card__open" type="button" aria-haspopup="dialog" onClick={() => onSelect(hero)}>
+              {title}
+            </button>
+          </h3>
           <p className="hero-card__source">{hero.source}</p>
         </div>
         <div className="primary-virtue">
@@ -28,12 +27,14 @@ export function HeroCard({ hero, isSelected, onSelect }: HeroCardProps) {
           <strong>{hero.primaryVirtue}</strong>
         </div>
         <div className="tag-row">
-          {hero.virtues.map((virtue) => (
-            <Tag key={virtue} label={virtue} />
-          ))}
+          {hero.virtues
+            .filter((virtue) => virtue !== hero.primaryVirtue)
+            .map((virtue) => (
+              <Tag key={virtue} label={virtue} />
+            ))}
         </div>
-        <p className="hero-card__prompt">Look to them when {hero.lookToThemWhen.toLowerCase()}</p>
+        <p className="hero-card__prompt">Look to them when {prompt}</p>
       </div>
-    </button>
+    </article>
   )
 }
