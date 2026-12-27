@@ -11,6 +11,7 @@ export type Hero = {
   primaryVirtue: Virtue
   shortDescription: string
   lookToThemWhen: string
+  needs: Need[]
   strengths: string[]
   flaws: string[]
   lesson: string
@@ -38,6 +39,23 @@ export const virtues = [
 ] as const
 
 export type Virtue = (typeof virtues)[number]
+
+// The situations under "What do you need today?". Two or three heroes each keeps the answer short.
+export const needs = [
+  "I'm overwhelmed",
+  "I've been knocked down",
+  'I have to lead',
+  "I'm angry",
+  'I need hope',
+  "I can't decide",
+  'I feel alone',
+  'I regret something',
+  'I have to stand my ground',
+  'I need discipline',
+  "I'm stuck on a problem",
+] as const
+
+export type Need = (typeof needs)[number]
 
 export const categories: Category[] = ['Film', 'TV', 'Game', 'Comics', 'Literature']
 
@@ -89,6 +107,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Hope',
     shortDescription: 'A gentle leader who treats belief as a daily practice, especially when life is unkind.',
     lookToThemWhen: 'You need to lead with warmth without pretending everything is easy.',
+    needs: ['I have to lead', 'I need hope'],
     strengths: ['Creates safety for others', 'Finds dignity in ordinary kindness', 'Builds teams through trust'],
     flaws: ['Can hide pain behind optimism', 'May avoid conflict until it demands attention'],
     lesson: 'Kindness is not softness. It can be the discipline that keeps people whole.',
@@ -104,6 +123,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Discipline',
     shortDescription: 'A wounded guardian who turns fear and grief into a demanding code of protection.',
     lookToThemWhen: 'You need discipline, restraint, or the will to keep standing after loss.',
+    needs: ["I've been knocked down", 'I need discipline'],
     strengths: ['Trains with relentless focus', 'Acts when institutions fail', 'Refuses to be ruled by fear'],
     flaws: ['Can isolate himself', 'May confuse sacrifice with self-erasure'],
     lesson: 'Pain can become purpose, but purpose must not cost you your humanity.',
@@ -119,6 +139,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Responsibility',
     shortDescription: 'A young hero who keeps choosing responsibility even when life gives him every reason to quit.',
     lookToThemWhen: 'You feel overwhelmed but still know the right thing is yours to do.',
+    needs: ["I'm overwhelmed"],
     strengths: ['Protects people at personal cost', 'Keeps humor alive under pressure', 'Learns through failure'],
     flaws: ['Carries guilt too heavily', 'Often tries to handle everything alone'],
     lesson: 'Responsibility is not about being flawless. It is about returning to what matters.',
@@ -134,6 +155,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Resilience',
     shortDescription: 'An earnest hero learning that real strength includes tenderness, doubt, and recovery.',
     lookToThemWhen: 'You have been knocked down and need permission to rise imperfectly.',
+    needs: ["I've been knocked down"],
     strengths: ['Keeps his heart open', 'Endures brutal setbacks', 'Keeps wrestling with his conscience'],
     flaws: ['Can lose control when his family is threatened', 'Struggles under inherited expectations'],
     lesson: 'Being invincible is less important than staying humane after you have been hurt.',
@@ -148,6 +170,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Leadership',
     shortDescription: 'A decisive commander who carries impossible responsibility without abandoning their people.',
     lookToThemWhen: 'You need to take command, make a hard choice, or act despite uncertainty.',
+    needs: ['I have to lead', "I can't decide"],
     strengths: ['Leads under extreme pressure', 'Inspires loyalty in others', 'Acts decisively when stakes are high'],
     flaws: ['Can carry too much alone', 'May become consumed by duty'],
     lesson: 'You do not need perfect certainty to lead. You need courage, commitment, and responsibility.',
@@ -162,6 +185,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Discipline',
     shortDescription: 'A penitent assassin seeking grace through clarity, service, and honest remembrance.',
     lookToThemWhen: 'You need to face regret without surrendering to it.',
+    needs: ['I regret something'],
     strengths: ['Lives with spiritual focus', 'Accepts consequence without theatrics', 'Protects others with precision'],
     flaws: ['Can detach from ordinary life', 'May mistake penance for peace'],
     lesson: 'Redemption begins when you stop hiding from the truth and still choose good.',
@@ -176,6 +200,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Integrity',
     shortDescription: 'A steady officer whose strength is measured by restraint, discernment, and trust earned slowly.',
     lookToThemWhen: 'You need calm judgment instead of intensity for its own sake.',
+    needs: ["I'm overwhelmed"],
     strengths: ['Questions authority thoughtfully', 'Maintains emotional steadiness', 'Balances loyalty with conscience'],
     flaws: ['Can become guarded', 'May hesitate when trust has been shaken'],
     lesson: 'Integrity is often quiet. It shows up as consistency when pressure rises.',
@@ -191,6 +216,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Conviction',
     shortDescription: 'A conflicted protector wrestling with anger, faith, justice, and the cost of violence.',
     lookToThemWhen: 'You need conviction without letting rage become your compass.',
+    needs: ["I'm angry", 'I have to stand my ground'],
     strengths: ['Defends the vulnerable', 'Endures pain with fierce will', 'Keeps searching for mercy'],
     flaws: ['Can be self-destructive', 'May blur justice with punishment'],
     lesson: 'Conviction needs mercy beside it, or it becomes another kind of darkness.',
@@ -205,6 +231,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Responsibility',
     shortDescription: 'A soldier rebuilding himself through accountability, sobriety, and imperfect service.',
     lookToThemWhen: 'You need to change without denying who you have been.',
+    needs: ['I regret something', 'I need discipline'],
     strengths: ['Owns past mistakes', 'Creates structure in crisis', 'Chooses recovery day by day'],
     flaws: ['Can be rigid', 'Carries shame longer than needed'],
     lesson: 'Growth is not a grand speech. It is repeated accountability in ordinary moments.',
@@ -219,6 +246,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Duty',
     shortDescription: 'A reluctant leader shaped by life as an outsider, loyalty, and the burden of doing what others avoid.',
     lookToThemWhen: 'You need to do your duty even when it makes you lonely.',
+    needs: ['I feel alone', 'I have to stand my ground'],
     strengths: ['Protects people beyond his tribe', 'Leads from the front', 'Chooses principle over comfort'],
     flaws: ['Can be politically naive', 'Tends to absorb burdens silently'],
     lesson: 'Honor matters most when it costs you something and still protects the living.',
@@ -234,6 +262,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Integrity',
     shortDescription: 'A principled soldier whose power comes from moral clarity more than physical strength.',
     lookToThemWhen: 'You need to stand your ground without becoming cruel.',
+    needs: ['I have to stand my ground'],
     strengths: ['Acts from conscience', 'Protects the vulnerable', 'Inspires others through example'],
     flaws: ['Can be stubborn', 'May struggle to adapt when ideals meet ambiguity'],
     lesson: 'Your values are real only when they guide you under pressure.',
@@ -248,6 +277,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Loyalty',
     shortDescription: 'A loyal marksman learning to temper righteous anger with trust and perspective.',
     lookToThemWhen: 'You need a loyal friend beside you, or need to refine your sense of justice.',
+    needs: ["I'm angry", 'I feel alone'],
     strengths: ['Reliable under fire', 'Learns from mentors and mistakes', 'Acts with protective loyalty'],
     flaws: ['Can become vigilante-minded', 'May chase clean answers in messy systems'],
     lesson: 'Loyalty is strongest when it helps you become wiser, not merely angrier.',
@@ -263,6 +293,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Hope',
     shortDescription: 'A powerful idealist whose gentleness is the point, not a weakness to overcome.',
     lookToThemWhen: 'You need hope that is active, decent, and grounded in care.',
+    needs: ['I need hope'],
     strengths: ['Uses power protectively', 'Believes people can be better', 'Chooses restraint and kindness'],
     flaws: ['Can feel isolated by expectation', 'May over-identify with being a symbol'],
     lesson: 'The highest form of strength is making people feel safe around it.',
@@ -277,6 +308,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Leadership',
     shortDescription: 'A hidden king who earns authority through service, patience, and reverence for others.',
     lookToThemWhen: 'You need to accept responsibility without craving status.',
+    needs: ['I have to lead'],
     strengths: ['Leads through service', 'Waits until the moment is right', 'Unites people across fear'],
     flaws: ['Can delay claiming his role', 'Carries inherited doubt'],
     lesson: 'True authority is prepared in humility long before it is recognized.',
@@ -291,6 +323,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Mercy',
     shortDescription: 'A hopeful apprentice whose greatest victory is refusing to give up on the good in another.',
     lookToThemWhen: 'You need faith without naivety, or mercy when anger feels justified.',
+    needs: ["I'm angry", 'I need hope'],
     strengths: ['Chooses compassion over revenge', 'Grows through failure', 'Trusts the possibility of redemption'],
     flaws: ['Can rush ahead unprepared', 'May fear repeating old failures'],
     lesson: 'Hope is a choice you may have to make while your hands are shaking.',
@@ -305,6 +338,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Compassion',
     shortDescription: 'A burdened seeker who keeps looking for answers, healing, and the human being behind the monster.',
     lookToThemWhen: 'You need empathy and research in equal measure.',
+    needs: ["I'm stuck on a problem"],
     strengths: ['Seeks understanding before judgment', 'Endures long emotional trials', 'Stays loyal through darkness'],
     flaws: ['Can be consumed by guilt', 'May trust dangerous possibilities too long'],
     lesson: 'Compassion can be brave when it looks directly at what others fear.',
@@ -319,6 +353,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Wisdom',
     shortDescription: 'A moral philosopher learning that ethics must eventually become lived courage.',
     lookToThemWhen: 'You need to think clearly, but also need to stop hiding inside thought.',
+    needs: ["I can't decide"],
     strengths: ['Cares deeply about doing right', 'Studies questions with sincerity', 'Teaches with patience'],
     flaws: ['Can become paralyzed by choice', 'May mistake anxiety for rigor'],
     lesson: 'Reflection matters, but goodness also needs action, repair, and practice.',
@@ -334,6 +369,7 @@ export const heroes: Hero[] = [
     primaryVirtue: 'Curiosity',
     shortDescription: 'A brilliant explorer learning that intellect is most noble when tethered to family and care.',
     lookToThemWhen: 'You need curiosity, invention, or the humility to let love correct your logic.',
+    needs: ["I'm stuck on a problem"],
     strengths: ['Solves problems creatively', 'Keeps reaching beyond known limits', 'Uses knowledge to protect others'],
     flaws: ['Can overlook his family while saving the world', 'May over-trust intellect alone'],
     lesson: 'Genius becomes wisdom when it remembers who it is responsible to.',

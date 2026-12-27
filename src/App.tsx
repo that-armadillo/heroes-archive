@@ -3,9 +3,10 @@ import { CategoryFilter } from './components/CategoryFilter'
 import { Header } from './components/Header'
 import { HeroDialog } from './components/HeroDialog'
 import { HeroGrid } from './components/HeroGrid'
+import { NeedPicker } from './components/NeedPicker'
 import { SearchBar } from './components/SearchBar'
 import { VirtueFilter } from './components/VirtueFilter'
-import { categories, heroes, virtues, type Category, type Hero, type Virtue } from './data/heroes'
+import { categories, heroes, needs, virtues, type Category, type Hero, type Need, type Virtue } from './data/heroes'
 import { useSelectedHero } from './useSelectedHero'
 import { useTheme } from './useTheme'
 
@@ -21,6 +22,8 @@ function App() {
   const [search, setSearch] = useState('')
   const [selectedVirtue, setSelectedVirtue] = useState<Virtue | ''>('')
   const [selectedCategory, setSelectedCategory] = useState<Category | 'All'>('All')
+  const [selectedNeed, setSelectedNeed] = useState<Need | ''>('')
+  const [openedFromNeed, setOpenedFromNeed] = useState(false)
   const { selectedHero, openHero, switchHero, closeHero, leaveHero } = useSelectedHero()
   const controlsRef = useRef<HTMLElement>(null)
 
@@ -66,6 +69,10 @@ function App() {
     }
   }, [search, selectedCategory, selectedVirtue])
 
+  const needHeroes = heroes.filter((hero) => selectedNeed !== '' && hero.needs.includes(selectedNeed))
+  // Previous and next stay in the list that the hero was opened from.
+  const browsedHeroes = openedFromNeed ? needHeroes : filteredHeroes
+
   const clearFilters = () => {
     setSearch('')
     setSelectedVirtue('')
@@ -92,6 +99,17 @@ function App() {
           <p>A personal codex of virtues, role models, and hard-won lessons.</p>
         </section>
 
+        <NeedPicker
+          needs={needs}
+          selectedNeed={selectedNeed}
+          heroes={needHeroes}
+          onSelect={setSelectedNeed}
+          onSelectHero={(hero) => {
+            setOpenedFromNeed(true)
+            openHero(hero)
+          }}
+        />
+
         <section className="control-panel" aria-label="Archive controls" ref={controlsRef}>
           <SearchBar value={search} onChange={setSearch} />
           <CategoryFilter
@@ -117,15 +135,21 @@ function App() {
         </section>
 
         <section className="archive-layout">
-          <HeroGrid heroes={filteredHeroes} onSelectHero={openHero} />
+          <HeroGrid
+            heroes={filteredHeroes}
+            onSelectHero={(hero) => {
+              setOpenedFromNeed(false)
+              openHero(hero)
+            }}
+          />
         </section>
       </main>
 
       {selectedHero && (
         <HeroDialog
           hero={selectedHero}
-          // The forward button can reopen a hero that the current filters hide.
-          heroes={filteredHeroes.includes(selectedHero) ? filteredHeroes : heroes}
+          // The forward button can reopen a hero that the current filters or need hide.
+          heroes={browsedHeroes.includes(selectedHero) ? browsedHeroes : heroes}
           onClose={closeHero}
           onSwitchHero={switchHero}
           onSelectVirtue={showHeroesWithVirtue}
