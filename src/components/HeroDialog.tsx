@@ -1,16 +1,17 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { Hero, Virtue } from '../data/heroes'
+import type { Hero, Need, Virtue } from '../data/heroes'
 import { HeroDetail } from './HeroDetail'
 
 type HeroDialogProps = {
   hero: Hero
   heroes: Hero[]
+  need: Need | ''
   onClose: () => void
   onSwitchHero: (hero: Hero) => void
   onSelectVirtue: (virtue: Virtue) => void
 }
 
-export function HeroDialog({ hero, heroes, onClose, onSwitchHero, onSelectVirtue }: HeroDialogProps) {
+export function HeroDialog({ hero, heroes, need, onClose, onSwitchHero, onSelectVirtue }: HeroDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedBackdrop = useRef(false)
   const index = heroes.indexOf(hero)
@@ -43,6 +44,8 @@ export function HeroDialog({ hero, heroes, onClose, onSwitchHero, onSelectVirtue
       }}
       onKeyDown={(event) => {
         if (event.altKey || event.ctrlKey || event.metaKey || heroes.length < 2) return
+        // The arrow keys move the caret in a note and change the option in a list.
+        if ((event.target as Element).matches('textarea, select')) return
         if (event.key === 'ArrowLeft') step(-1)
         if (event.key === 'ArrowRight') step(1)
       }}
@@ -58,7 +61,16 @@ export function HeroDialog({ hero, heroes, onClose, onSwitchHero, onSelectVirtue
           <path d="M3 3l10 10M13 3L3 13" />
         </svg>
       </button>
-      <HeroDetail hero={hero} onSelectVirtue={onSelectVirtue} />
+      <HeroDetail
+        hero={hero}
+        need={need}
+        onSelectVirtue={onSelectVirtue}
+        onSelectRelated={(related) => {
+          // The pressed button goes away with the old hero, so focus moves to the title first.
+          dialogRef.current?.querySelector<HTMLElement>('#hero-detail-title')?.focus({ preventScroll: true })
+          onSwitchHero(related)
+        }}
+      />
       {heroes.length > 1 && (
         <nav className="modal-nav" aria-label="Browse heroes">
           <button type="button" onClick={() => step(-1)}>

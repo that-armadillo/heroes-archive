@@ -32,6 +32,10 @@ image: portrait('hero-id', 'AB', '#d2b06f')
 
 Files inside `public/` are served from the site root, so `public/heroes/jon-snow.jpeg` becomes `/heroes/jon-snow.jpeg` in the browser.
 
+## Reflections
+
+Notes that you write on a hero are saved in the browser (`localStorage`), not in this repository. The journal collects them. Use **Export notes** and **Import notes** in the journal to keep a copy or to move them to another device.
+
 ## Checks
 
 ```bash
