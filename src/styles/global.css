@@ -192,6 +192,35 @@ h1 {
   line-height: 1.65;
 }
 
+/* No box around it, so the question reads as part of the intro and not as one more filter. */
+.need-picker {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+.need-picker h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* The answer has the portrait beside the name at every width, so it stays near the question. */
+.need-picker .hero-card {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+}
+
+.need-picker .hero-card__heading {
+  align-content: center;
+}
+
+.need-picker .hero-card__prompt,
+.need-picker .hero-card__virtues {
+  grid-column: 1 / -1;
+}
+
 .control-panel {
   display: grid;
   grid-template-columns: minmax(260px, 360px) 1fr;
@@ -247,6 +276,7 @@ h1 {
 }
 
 .chip-list,
+.need-picker__options,
 .tag-row,
 .segmented-control {
   display: flex;
