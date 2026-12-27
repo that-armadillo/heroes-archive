@@ -1,11 +1,15 @@
-import type { Hero, Virtue } from '../data/heroes'
+import type { Hero, Need, Virtue } from '../data/heroes'
+import { HeroReflections } from './HeroReflections'
+import { RelatedHeroes } from './RelatedHeroes'
 
 type HeroDetailProps = {
   hero: Hero
+  need: Need | ''
   onSelectVirtue: (virtue: Virtue) => void
+  onSelectRelated: (hero: Hero) => void
 }
 
-export function HeroDetail({ hero, onSelectVirtue }: HeroDetailProps) {
+export function HeroDetail({ hero, need, onSelectVirtue, onSelectRelated }: HeroDetailProps) {
   const title = hero.alias ? `${hero.name} / ${hero.alias}` : hero.name
 
   return (
@@ -15,7 +19,7 @@ export function HeroDetail({ hero, onSelectVirtue }: HeroDetailProps) {
       </div>
       <div className="detail-panel__body">
         <p className="detail-panel__source">{hero.source}</p>
-        <h2 id="hero-detail-title">{title}</h2>
+        <h2 id="hero-detail-title" tabIndex={-1}>{title}</h2>
         <div className="primary-virtue primary-virtue--detail">
           <span>Primary Virtue</span>
           <button type="button" aria-label={`${hero.primaryVirtue}: show all heroes`} onClick={() => onSelectVirtue(hero.primaryVirtue)}>
@@ -66,6 +70,10 @@ export function HeroDetail({ hero, onSelectVirtue }: HeroDetailProps) {
           <h3>Core lesson</h3>
           <p>{hero.lesson}</p>
         </section>
+      </div>
+      <div className="detail-panel__more">
+        <HeroReflections key={hero.id} hero={hero} need={need} />
+        <RelatedHeroes hero={hero} onSelectHero={onSelectRelated} />
       </div>
     </article>
   )

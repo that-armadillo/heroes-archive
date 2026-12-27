@@ -59,7 +59,9 @@ body {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -68,7 +70,8 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+.pill-button:has(input:focus-visible) {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
@@ -101,6 +104,12 @@ img {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 
+.site-header__actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -123,7 +132,7 @@ img {
   letter-spacing: 0.08em;
 }
 
-.theme-toggle,
+.pill-button,
 .modal-nav button,
 .filter-footer button {
   border: 1px solid var(--border-strong);
@@ -138,6 +147,14 @@ img {
     transform 160ms ease;
 }
 
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.pill-button:disabled,
 .filter-footer button:disabled {
   opacity: 0.44;
 }
@@ -238,7 +255,8 @@ h1 {
 }
 
 .search span,
-.filter-section h2 {
+.filter-section h2,
+.reflection-form label {
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 800;
@@ -246,7 +264,9 @@ h1 {
   text-transform: uppercase;
 }
 
-.search input {
+.search input,
+.reflection-form textarea,
+.reflection-form select {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 0;
@@ -260,7 +280,9 @@ h1 {
   opacity: 1;
 }
 
-.search input:focus {
+.search input:focus,
+.reflection-form textarea:focus,
+.reflection-form select:focus {
   border-color: var(--accent);
   outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
 }
@@ -479,6 +501,8 @@ h1 {
 .modal-dialog {
   overflow: auto;
   overscroll-behavior: contain;
+  /* Keeps a focused control clear of the sticky close button and the sticky navigation. */
+  scroll-padding-block: 4.5rem;
   width: min(1080px, 100% - 2rem);
   max-width: none;
   max-height: min(100dvh - 2rem, 860px);
@@ -615,7 +639,8 @@ h1 {
 }
 
 .reflection-block h3,
-.lesson-block h3 {
+.lesson-block h3,
+.detail-section h3 {
   color: var(--accent);
   font-size: 0.78rem;
   letter-spacing: 0.13em;
@@ -631,6 +656,192 @@ h1 {
   padding: 1rem;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.detail-panel__more {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.detail-section {
+  display: grid;
+  gap: 1rem;
+}
+
+.related-heroes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-heroes button {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  text-align: left;
+  background: var(--surface);
+  transition: border-color 160ms ease;
+}
+
+.related-heroes img,
+.reflection__hero img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.related-heroes__name,
+.related-heroes__shared {
+  display: block;
+}
+
+.related-heroes__name,
+.reflection__hero h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.related-heroes__shared {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.reflection-form {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 44rem;
+}
+
+.reflection-form textarea {
+  field-sizing: content;
+  min-height: 6rem;
+  max-height: 24rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.reflection-form textarea,
+.reflection-form select {
+  margin-bottom: 0.5rem;
+}
+
+.reflection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.reflection-list {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reflection {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.reflection__hero {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.reflection__hero h2 {
+  grid-column: -2;
+}
+
+.reflection__hero button,
+.text-button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+}
+
+.reflection__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  color: var(--faint);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.reflection__meta span {
+  color: var(--accent-strong);
+}
+
+.reflection__text {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.text-button {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.journal {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.journal .intro-panel {
+  padding-bottom: 0;
+}
+
+.journal__backup {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 44rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.journal__backup h2 {
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
 .empty-state {
@@ -651,7 +862,7 @@ h1 {
 
 /* Touch screens keep :hover after a tap, so hover styles need a pointer that can hover. */
 @media (hover: hover) {
-  .theme-toggle:hover,
+  .pill-button:not(:disabled):hover,
   .modal-nav button:hover,
   .filter-footer button:not(:disabled):hover {
     border-color: var(--accent);
@@ -664,6 +875,15 @@ h1 {
     border-color: var(--accent);
     color: var(--accent-strong);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .related-heroes button:hover {
+    border-color: var(--accent);
+  }
+
+  .text-button:hover,
+  .reflection__hero button:hover {
+    color: var(--accent-strong);
   }
 
   .modal-close:hover {
@@ -679,11 +899,17 @@ h1 {
 }
 
 @media (pointer: coarse) {
+  /* The taller touch targets bring their own space. */
+  .reflection > .reflection-actions {
+    margin-block: -0.6rem;
+  }
+
   .chip,
   .segment,
-  .theme-toggle,
+  .pill-button,
   .modal-nav button,
   .primary-virtue button,
+  .text-button,
   .filter-footer button {
     min-height: 2.75rem;
   }
@@ -724,6 +950,11 @@ h1 {
 @media (max-width: 600px) {
   .site-header {
     padding-block: 0.65rem;
+  }
+
+  /* The mark stays. The full name does not fit beside two buttons. */
+  .brand__name {
+    display: none;
   }
 
   .intro-panel {
