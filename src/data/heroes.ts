@@ -41,7 +41,8 @@ export type Virtue = (typeof virtues)[number]
 
 export const categories: Category[] = ['Film', 'TV', 'Game', 'Comics', 'Literature']
 
-const portrait = (id: string, initials: string, accent: string) => {
+// Placeholder for a hero with no picture yet. Exported so the build accepts it while every hero has one.
+export const portrait = (id: string, initials: string, accent: string) => {
   const svg = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 820">
       <defs>
@@ -113,7 +114,7 @@ export const heroes: Hero[] = [
     alias: 'Spider-Man',
     source: 'Spider-Man',
     category: 'Comics',
-    image: portrait('peter-parker', 'PP', '#b44f4f'),
+    image: heroImage('peter-parker.jpeg'),
     virtues: ['Responsibility', 'Compassion', 'Courage', 'Humility'],
     primaryVirtue: 'Responsibility',
     shortDescription: 'A young hero who keeps choosing responsibility even when life gives him every reason to quit.',
@@ -156,7 +157,7 @@ export const heroes: Hero[] = [
     name: 'Thane Krios',
     source: 'Mass Effect',
     category: 'Game',
-    image: portrait('thane-krios', 'TK', '#6ca284'),
+    image: heroImage('thane-krios.jpeg'),
     virtues: ['Mercy', 'Discipline', 'Wisdom', 'Conviction'],
     primaryVirtue: 'Mercy',
     shortDescription: 'A penitent assassin seeking grace through clarity, service, and honest remembrance.',
@@ -242,7 +243,7 @@ export const heroes: Hero[] = [
     name: 'Garrus Vakarian',
     source: 'Mass Effect',
     category: 'Game',
-    image: portrait('garrus-vakarian', 'GV', '#5f89a0'),
+    image: heroImage('garrus-vakarian.jpeg'),
     virtues: ['Loyalty', 'Justice', 'Adaptability', 'Courage'],
     primaryVirtue: 'Loyalty',
     shortDescription: 'A loyal marksman learning to temper righteous anger with trust and perspective.',
@@ -257,7 +258,7 @@ export const heroes: Hero[] = [
     alias: 'Superman',
     source: 'Superman',
     category: 'Film',
-    image: portrait('clark-kent', 'CK', '#6c8ed7'),
+    image: heroImage('clark-kent.jpeg'),
     virtues: ['Hope', 'Compassion', 'Humility', 'Responsibility'],
     primaryVirtue: 'Hope',
     shortDescription: 'A powerful idealist whose gentleness is the point, not a weakness to overcome.',
@@ -285,7 +286,7 @@ export const heroes: Hero[] = [
     name: 'Luke Skywalker',
     source: 'Star Wars',
     category: 'Film',
-    image: portrait('luke-skywalker', 'LS', '#d6b65c'),
+    image: heroImage('luke-skywalker.jpeg'),
     virtues: ['Hope', 'Mercy', 'Courage', 'Conviction'],
     primaryVirtue: 'Mercy',
     shortDescription: 'A hopeful apprentice whose greatest victory is refusing to give up on the good in another.',
@@ -328,7 +329,7 @@ export const heroes: Hero[] = [
     alias: 'Mr. Fantastic',
     source: 'Fantastic Four',
     category: 'Film',
-    image: portrait('reed-richards', 'RR', '#6da0a9'),
+    image: heroImage('reed-richards.jpeg'),
     virtues: ['Curiosity', 'Responsibility', 'Adaptability', 'Wisdom'],
     primaryVirtue: 'Curiosity',
     shortDescription: 'A brilliant explorer learning that intellect is most noble when tethered to family and care.',
